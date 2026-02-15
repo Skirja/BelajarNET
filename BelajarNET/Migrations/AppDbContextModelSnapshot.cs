@@ -801,6 +801,61 @@ namespace BelajarNET.Migrations
                     b.ToTable("Students", (string)null);
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.StudentAttendance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<Guid>("ScheduleId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ScheduleId", "Date")
+                        .HasDatabaseName("IX_StudentAttendances_ScheduleId_Date");
+
+                    b.HasIndex("StudentId", "Date")
+                        .HasDatabaseName("IX_StudentAttendances_StudentId_Date");
+
+                    b.HasIndex("StudentId", "ScheduleId", "Date")
+                        .IsUnique()
+                        .HasDatabaseName("IX_StudentAttendances_StudentId_ScheduleId_Date");
+
+                    b.ToTable("StudentAttendances", (string)null);
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.StudentClassRoom", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1002,6 +1057,62 @@ namespace BelajarNET.Migrations
                         .IsUnique();
 
                     b.ToTable("Teachers");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.TeacherAttendance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<TimeOnly?>("CheckInTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<TimeOnly?>("CheckOutTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("PhotoPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TeacherId", "Date")
+                        .IsUnique()
+                        .HasDatabaseName("UX_TeacherAttendances_TeacherId_Date");
+
+                    b.ToTable("TeacherAttendances", (string)null);
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.TeacherSubject", b =>
@@ -1355,6 +1466,25 @@ namespace BelajarNET.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.StudentAttendance", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.Schedule", "Schedule")
+                        .WithMany()
+                        .HasForeignKey("ScheduleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Schedule");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.StudentClassRoom", b =>
                 {
                     b.HasOne("BelajarNET.Models.Entities.AcademicYear", "AcademicYear")
@@ -1437,6 +1567,17 @@ namespace BelajarNET.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.TeacherAttendance", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.Teacher", "Teacher")
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Teacher");
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.TeacherSubject", b =>

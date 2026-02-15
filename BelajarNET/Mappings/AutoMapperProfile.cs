@@ -18,5 +18,8 @@ public class AutoMapperProfile : Profile
 
         // Phase 4: PPDB & Kesiswaan
         // Note: Manual mapping in services for complex DTOs
+
+        // Phase 5: KBM - Absensi
+        // Note: Manual mapping in services for attendance DTOs (complex relationships)
     }
 }

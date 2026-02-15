@@ -114,6 +114,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Services.Interfaces.IParentStudentService, Services.Implementations.ParentStudentService>();
         services.AddScoped<Services.Interfaces.IExtracurricularService, Services.Implementations.ExtracurricularService>();
 
+        // Business Services - Phase 5: KBM - Absensi
+        services.AddScoped<Services.Interfaces.IStudentAttendanceService, Services.Implementations.StudentAttendanceService>();
+        services.AddScoped<Services.Interfaces.ITeacherAttendanceService, Services.Implementations.TeacherAttendanceService>();
+
         // Background Services
         services.AddHostedService<BackgroundServices.TokenCleanupService>();
         services.AddHostedService<BackgroundServices.SeedDataService>();

@@ -41,6 +41,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<Extracurricular> Extracurriculars => Set<Extracurricular>();
     public DbSet<StudentExtracurricular> StudentExtracurriculars => Set<StudentExtracurricular>();
 
+    // Phase 5: KBM - Absensi
+    public DbSet<StudentAttendance> StudentAttendances => Set<StudentAttendance>();
+    public DbSet<TeacherAttendance> TeacherAttendances => Set<TeacherAttendance>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
