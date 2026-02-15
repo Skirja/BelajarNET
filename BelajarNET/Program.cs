@@ -1,23 +1,60 @@
+using Serilog;
+using FluentValidation.AspNetCore;
+using BelajarNET.Extensions;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Host.UseSerilog();
 
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+try
 {
-    app.MapOpenApi();
+    Log.Information("Starting BelajarNET application");
+
+    builder.Services.AddInfrastructure(builder.Configuration);
+    builder.Services.AddApplicationServices();
+    builder.Services.AddApiVersioningConfiguration();
+    builder.Services.AddCorsConfiguration(builder.Configuration);
+
+    builder.Services.AddControllers();
+    builder.Services.AddFluentValidationAutoValidation();
+
+    builder.Services.AddOpenApi();
+
+    builder.Services.AddEndpointsApiExplorer();
+
+    var app = builder.Build();
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+    }
+
+    app.UseCustomMiddleware();
+
+    app.UseSerilogRequestLogging();
+
+    app.UseHttpsRedirection();
+
+    app.UseCors();
+
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+    app.MapControllers();
+
+    Log.Information("BelajarNET application started successfully");
+
+    app.Run();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Application terminated unexpectedly");
+}
+finally
+{
+    Log.CloseAndFlush();
+}
