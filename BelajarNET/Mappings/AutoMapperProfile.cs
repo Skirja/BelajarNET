@@ -1,4 +1,6 @@
 using AutoMapper;
+using BelajarNET.Models.DTOs.User;
+using BelajarNET.Models.Entities;
 
 namespace BelajarNET.Mappings;
 
@@ -6,6 +8,9 @@ public class AutoMapperProfile : Profile
 {
     public AutoMapperProfile()
     {
-        // Add mappings here as needed for Phase 2+
+        // User mappings
+        CreateMap<ApplicationUser, UserResponse>();
+        
+        // Additional mappings will be added in future phases
     }
 }

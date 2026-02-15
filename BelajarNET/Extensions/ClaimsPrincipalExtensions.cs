@@ -1,3 +1,4 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
 namespace BelajarNET.Extensions;
@@ -15,4 +16,7 @@ public static class ClaimsPrincipalExtensions
 
     public static string? GetUserRole(this ClaimsPrincipal principal) =>
         principal.FindFirstValue(ClaimTypes.Role);
+
+    public static string GetJti(this ClaimsPrincipal principal) =>
+        principal.FindFirstValue(JwtRegisteredClaimNames.Jti) ?? string.Empty;
 }

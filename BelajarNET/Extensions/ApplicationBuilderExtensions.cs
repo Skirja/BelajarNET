@@ -8,6 +8,7 @@ public static class ApplicationBuilderExtensions
     {
         app.UseMiddleware<RequestLoggingMiddleware>();
         app.UseMiddleware<GlobalExceptionMiddleware>();
+        app.UseMiddleware<TokenBlacklistMiddleware>();
 
         return app;
     }

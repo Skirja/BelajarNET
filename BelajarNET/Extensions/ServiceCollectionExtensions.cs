@@ -87,7 +87,17 @@ public static class ServiceCollectionExtensions
 
         services.AddHttpContextAccessor();
 
+        // Helpers
         services.AddScoped<Helpers.FileStorageHelper>();
+
+        // Business Services
+        services.AddScoped<Services.Interfaces.IAuthService, Services.Implementations.AuthService>();
+        services.AddScoped<Services.Interfaces.IUserService, Services.Implementations.UserService>();
+        services.AddScoped<Services.Interfaces.ITokenBlacklistService, Services.Implementations.TokenBlacklistService>();
+
+        // Background Services
+        services.AddHostedService<BackgroundServices.TokenCleanupService>();
+        services.AddHostedService<BackgroundServices.SeedDataService>();
 
         return services;
     }
