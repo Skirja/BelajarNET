@@ -31,6 +31,16 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<TeacherSubject> TeacherSubjects => Set<TeacherSubject>();
     public DbSet<Schedule> Schedules => Set<Schedule>();
 
+    // Phase 4: PPDB & Kesiswaan
+    public DbSet<PpdbRegistration> PpdbRegistrations => Set<PpdbRegistration>();
+    public DbSet<PpdbDocument> PpdbDocuments => Set<PpdbDocument>();
+    public DbSet<PpdbQuota> PpdbQuotas => Set<PpdbQuota>();
+    public DbSet<Student> Students => Set<Student>();
+    public DbSet<StudentClassRoom> StudentClassRooms => Set<StudentClassRoom>();
+    public DbSet<ParentStudent> ParentStudents => Set<ParentStudent>();
+    public DbSet<Extracurricular> Extracurriculars => Set<Extracurricular>();
+    public DbSet<StudentExtracurricular> StudentExtracurriculars => Set<StudentExtracurricular>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

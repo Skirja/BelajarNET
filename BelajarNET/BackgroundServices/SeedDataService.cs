@@ -84,7 +84,8 @@ public class SeedDataService : IHostedService
     {
         var nisPresetKey = "NisPreset";
         var existingSetting = await context.AppSettings
-            .FirstOrDefaultAsync(s => s.Key == nisPresetKey);
+            .Where(s => s.Key == nisPresetKey)
+            .FirstOrDefaultAsync();
 
         if (existingSetting == null)
         {

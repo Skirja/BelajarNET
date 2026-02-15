@@ -89,6 +89,7 @@ public static class ServiceCollectionExtensions
 
         // Helpers
         services.AddScoped<Helpers.FileStorageHelper>();
+        services.AddScoped<Helpers.NisGenerator>();
 
         // Business Services - Phase 2
         services.AddScoped<Services.Interfaces.IAuthService, Services.Implementations.AuthService>();
@@ -105,6 +106,13 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Services.Interfaces.ITeacherService, Services.Implementations.TeacherService>();
         services.AddScoped<Services.Interfaces.IScheduleService, Services.Implementations.ScheduleService>();
         services.AddScoped<Services.Interfaces.IAppSettingService, Services.Implementations.AppSettingService>();
+
+        // Business Services - Phase 4: PPDB & Kesiswaan
+        services.AddScoped<Services.Interfaces.IPpdbService, Services.Implementations.PpdbService>();
+        services.AddScoped<Services.Interfaces.IPpdbQuotaService, Services.Implementations.PpdbQuotaService>();
+        services.AddScoped<Services.Interfaces.IStudentService, Services.Implementations.StudentService>();
+        services.AddScoped<Services.Interfaces.IParentStudentService, Services.Implementations.ParentStudentService>();
+        services.AddScoped<Services.Interfaces.IExtracurricularService, Services.Implementations.ExtracurricularService>();
 
         // Background Services
         services.AddHostedService<BackgroundServices.TokenCleanupService>();

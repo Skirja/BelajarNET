@@ -15,5 +15,8 @@ public class AutoMapperProfile : Profile
         // Phase 3: Master Data Akademik
         CreateMap<AcademicYear, AcademicYearResponse>();
         CreateMap<Curriculum, CurriculumResponse>();
+
+        // Phase 4: PPDB & Kesiswaan
+        // Note: Manual mapping in services for complex DTOs
     }
 }
