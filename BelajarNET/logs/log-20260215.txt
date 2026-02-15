@@ -11,3 +11,50 @@ MySqlConnector.MySqlException (0x80004005): Unable to connect to any of the spec
    at Microsoft.EntityFrameworkCore.ServerVersion.AutoDetect(String connectionString)
    at BelajarNET.Extensions.ServiceCollectionExtensions.AddInfrastructure(IServiceCollection services, IConfiguration configuration) in /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET/Extensions/ServiceCollectionExtensions.cs:line 20
    at Program.<Main>$(String[] args) in /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET/Program.cs:line 17
+2026-02-15 18:14:23.348 +07:00 [INF] Starting BelajarNET application
+2026-02-15 18:14:23.641 +07:00 [INF] BelajarNET application started successfully
+2026-02-15 18:14:23.671 +07:00 [WRN] No XML encryptor configured. Key {c69c25bd-7f08-4fd3-80b0-3c0b213980d8} may be persisted to storage in unencrypted form.
+2026-02-15 18:14:23.686 +07:00 [INF] Token Cleanup Service started
+2026-02-15 18:14:24.249 +07:00 [WRN] Entity 'Subject' has a global query filter defined and is the required end of a relationship with the entity 'TeacherSubject'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-02-15 18:14:25.020 +07:00 [INF] Admin user created successfully
+2026-02-15 18:14:25.020 +07:00 [WRN] Default admin password is 'Admin@123456'. Please change it immediately!
+2026-02-15 18:14:25.024 +07:00 [ERR] Error occurred while seeding database
+System.InvalidOperationException: The LINQ expression 'e' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.
+   at Microsoft.EntityFrameworkCore.Query.RelationalSqlTranslatingExpressionVisitor.VisitParameter(ParameterExpression parameterExpression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalSqlTranslatingExpressionVisitor.VisitMember(MemberExpression memberExpression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalSqlTranslatingExpressionVisitor.VisitBinary(BinaryExpression binaryExpression)
+   at Pomelo.EntityFrameworkCore.MySql.Query.ExpressionVisitors.Internal.MySqlSqlTranslatingExpressionVisitor.VisitBinary(BinaryExpression binaryExpression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalSqlTranslatingExpressionVisitor.TranslateInternal(Expression expression, Boolean applyDefaultTypeMapping)
+   at Microsoft.EntityFrameworkCore.Query.RelationalSqlTranslatingExpressionVisitor.Translate(Expression expression, Boolean applyDefaultTypeMapping)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.TranslateExpression(Expression expression, Boolean applyDefaultTypeMapping)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.TranslateLambdaExpression(ShapedQueryExpression shapedQueryExpression, LambdaExpression lambdaExpression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.TranslateWhere(ShapedQueryExpression source, LambdaExpression predicate)
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.VisitMethodCall(MethodCallExpression methodCallExpression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.VisitMethodCall(MethodCallExpression methodCallExpression)
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.VisitMethodCall(MethodCallExpression methodCallExpression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.VisitMethodCall(MethodCallExpression methodCallExpression)
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.VisitMethodCall(MethodCallExpression methodCallExpression)
+   at Microsoft.EntityFrameworkCore.Query.RelationalQueryableMethodTranslatingExpressionVisitor.VisitMethodCall(MethodCallExpression methodCallExpression)
+   at Microsoft.EntityFrameworkCore.Query.QueryableMethodTranslatingExpressionVisitor.Translate(Expression expression)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutorExpression[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Query.QueryCompilationContext.CreateQueryExecutor[TResult](Expression query)
+   at Microsoft.EntityFrameworkCore.Storage.Database.CompileQuery[TResult](Expression query, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.CompileQueryCore[TResult](IDatabase database, Expression query, IModel model, Boolean async)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.<>c__DisplayClass11_0`1.<ExecuteCore>b__0()
+   at Microsoft.EntityFrameworkCore.Query.Internal.CompiledQueryCache.GetOrAddQuery[TResult](Object cacheKey, Func`1 compiler)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteCore[TResult](Expression query, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.QueryCompiler.ExecuteAsync[TResult](Expression query, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryProvider.ExecuteAsync[TResult](Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteAsync[TSource,TResult](MethodInfo operatorMethodInfo, IQueryable`1 source, Expression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteAsync[TSource,TResult](MethodInfo operatorMethodInfo, IQueryable`1 source, LambdaExpression expression, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync[TSource](IQueryable`1 source, Expression`1 predicate, CancellationToken cancellationToken)
+   at BelajarNET.BackgroundServices.SeedDataService.SeedAppSettingsAsync(AppDbContext context) in /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET/BackgroundServices/SeedDataService.cs:line 86
+   at BelajarNET.BackgroundServices.SeedDataService.StartAsync(CancellationToken cancellationToken) in /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET/BackgroundServices/SeedDataService.cs:line 31
+2026-02-15 18:14:25.079 +07:00 [INF] Now listening on: http://localhost:5036
+2026-02-15 18:14:25.080 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-02-15 18:14:25.080 +07:00 [INF] Hosting environment: Development
+2026-02-15 18:14:25.080 +07:00 [INF] Content root path: /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET
+2026-02-15 18:14:26.612 +07:00 [INF] HTTP GET /api/v1/health started
+2026-02-15 18:14:26.618 +07:00 [WRN] Failed to determine the https port for redirect.
+2026-02-15 18:14:26.705 +07:00 [INF] HTTP GET /api/v1/health responded 200 in 87.4827 ms
+2026-02-15 18:14:26.707 +07:00 [INF] HTTP GET /api/v1/health responded 200 in 95.6134ms

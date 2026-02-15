@@ -1,5 +1,6 @@
 using AutoMapper;
 using BelajarNET.Models.DTOs.User;
+using BelajarNET.Models.DTOs.Academic;
 using BelajarNET.Models.Entities;
 
 namespace BelajarNET.Mappings;
@@ -8,9 +9,11 @@ public class AutoMapperProfile : Profile
 {
     public AutoMapperProfile()
     {
-        // User mappings
+        // Phase 2: Authentication & Authorization
         CreateMap<ApplicationUser, UserResponse>();
-        
-        // Additional mappings will be added in future phases
+
+        // Phase 3: Master Data Akademik
+        CreateMap<AcademicYear, AcademicYearResponse>();
+        CreateMap<Curriculum, CurriculumResponse>();
     }
 }

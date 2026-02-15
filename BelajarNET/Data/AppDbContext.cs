@@ -19,6 +19,17 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
 
     public DbSet<TokenBlacklist> TokenBlacklists => Set<TokenBlacklist>();
     public DbSet<AppSetting> AppSettings => Set<AppSetting>();
+    
+    // Phase 3: Master Data Akademik
+    public DbSet<AcademicYear> AcademicYears => Set<AcademicYear>();
+    public DbSet<Semester> Semesters => Set<Semester>();
+    public DbSet<Curriculum> Curricula => Set<Curriculum>();
+    public DbSet<ClassRoom> ClassRooms => Set<ClassRoom>();
+    public DbSet<Subject> Subjects => Set<Subject>();
+    public DbSet<ActiveDay> ActiveDays => Set<ActiveDay>();
+    public DbSet<Teacher> Teachers => Set<Teacher>();
+    public DbSet<TeacherSubject> TeacherSubjects => Set<TeacherSubject>();
+    public DbSet<Schedule> Schedules => Set<Schedule>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

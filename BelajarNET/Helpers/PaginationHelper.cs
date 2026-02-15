@@ -32,6 +32,35 @@ public static class PaginationHelper
         return new PagedResult<T>(items, totalCount, page, pageSize, totalPages);
     }
 
+    public static async Task<PagedResult<TResult>> CreatePagedResultAsync<TSource, TResult>(
+        IQueryable<TSource> query,
+        int page,
+        int pageSize,
+        Func<TSource, TResult> mapper,
+        CancellationToken ct)
+    {
+        if (page < 1)
+            page = 1;
+
+        if (pageSize < 1)
+            pageSize = 10;
+
+        if (pageSize > 100)
+            pageSize = 100;
+
+        var totalCount = await query.CountAsync(ct);
+        var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+        var items = await query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(ct);
+
+        var mappedItems = items.Select(mapper).ToList();
+
+        return new PagedResult<TResult>(mappedItems, totalCount, page, pageSize, totalPages);
+    }
+
     public static IQueryable<T> ApplySorting<T>(
         IQueryable<T> query,
         string? sortBy,

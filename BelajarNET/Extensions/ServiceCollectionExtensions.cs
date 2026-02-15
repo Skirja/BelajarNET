@@ -90,10 +90,21 @@ public static class ServiceCollectionExtensions
         // Helpers
         services.AddScoped<Helpers.FileStorageHelper>();
 
-        // Business Services
+        // Business Services - Phase 2
         services.AddScoped<Services.Interfaces.IAuthService, Services.Implementations.AuthService>();
         services.AddScoped<Services.Interfaces.IUserService, Services.Implementations.UserService>();
         services.AddScoped<Services.Interfaces.ITokenBlacklistService, Services.Implementations.TokenBlacklistService>();
+
+        // Business Services - Phase 3: Master Data Akademik
+        services.AddScoped<Services.Interfaces.IAcademicYearService, Services.Implementations.AcademicYearService>();
+        services.AddScoped<Services.Interfaces.ISemesterService, Services.Implementations.SemesterService>();
+        services.AddScoped<Services.Interfaces.ICurriculumService, Services.Implementations.CurriculumService>();
+        services.AddScoped<Services.Interfaces.IClassRoomService, Services.Implementations.ClassRoomService>();
+        services.AddScoped<Services.Interfaces.ISubjectService, Services.Implementations.SubjectService>();
+        services.AddScoped<Services.Interfaces.IActiveDayService, Services.Implementations.ActiveDayService>();
+        services.AddScoped<Services.Interfaces.ITeacherService, Services.Implementations.TeacherService>();
+        services.AddScoped<Services.Interfaces.IScheduleService, Services.Implementations.ScheduleService>();
+        services.AddScoped<Services.Interfaces.IAppSettingService, Services.Implementations.AppSettingService>();
 
         // Background Services
         services.AddHostedService<BackgroundServices.TokenCleanupService>();
