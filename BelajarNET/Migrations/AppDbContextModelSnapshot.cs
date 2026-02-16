@@ -240,6 +240,94 @@ namespace BelajarNET.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.BillingTemplate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AcademicYearId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("BillingTypeId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("DueDay")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("GradeLevel")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcademicYearId");
+
+                    b.HasIndex("BillingTypeId", "AcademicYearId", "GradeLevel")
+                        .HasDatabaseName("IX_BillingTemplates_Type_Year_Grade");
+
+                    b.ToTable("BillingTemplates");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.BillingType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsRecurring")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name");
+
+                    b.ToTable("BillingTypes");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.ClassRoom", b =>
                 {
                     b.Property<Guid>("Id")
@@ -832,6 +920,131 @@ namespace BelajarNET.Migrations
                     b.ToTable("GradeComponents", (string)null);
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.Invoice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AcademicYearId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("BillingTypeId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("InvoiceNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<decimal>("LateFee")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PaidAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcademicYearId");
+
+                    b.HasIndex("BillingTypeId");
+
+                    b.HasIndex("InvoiceNumber")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Invoice_Number");
+
+                    b.HasIndex("Status", "DueDate")
+                        .HasDatabaseName("IX_Invoice_Status_DueDate");
+
+                    b.HasIndex("StudentId", "BillingTypeId", "Month", "Year")
+                        .HasDatabaseName("IX_Invoice_Student_Type_Period");
+
+                    b.ToTable("Invoices");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.LateFeeConfig", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AcademicYearId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("FeeType")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<decimal?>("MaxFee")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcademicYearId")
+                        .HasDatabaseName("IX_LateFeeConfig_AcademicYear");
+
+                    b.ToTable("LateFeeConfigs");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.LearningMaterial", b =>
                 {
                     b.Property<Guid>("Id")
@@ -918,6 +1131,70 @@ namespace BelajarNET.Migrations
                     b.HasIndex("StudentId");
 
                     b.ToTable("ParentStudents", (string)null);
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.Payment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ExternalTransactionId")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<Guid>("InvoiceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTimeOffset>("PaymentDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PaymentMethod")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("ReceivedBy")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExternalTransactionId")
+                        .HasDatabaseName("IX_Payment_ExternalTransactionId");
+
+                    b.HasIndex("InvoiceId")
+                        .HasDatabaseName("IX_Payment_Invoice");
+
+                    b.HasIndex("PaymentDate")
+                        .HasDatabaseName("IX_Payment_Date");
+
+                    b.ToTable("Payments");
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.PpdbDocument", b =>
@@ -1513,6 +1790,54 @@ namespace BelajarNET.Migrations
                     b.ToTable("StudentAttendances", (string)null);
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.StudentBillingOverride", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("BillingTemplateId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("CustomAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BillingTemplateId");
+
+                    b.HasIndex("StudentId", "BillingTemplateId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_StudentBillingOverride_Student_Template");
+
+                    b.ToTable("StudentBillingOverrides");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.StudentClassRoom", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2015,6 +2340,25 @@ namespace BelajarNET.Migrations
                     b.Navigation("AcademicYear");
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.BillingTemplate", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.AcademicYear", "AcademicYear")
+                        .WithMany()
+                        .HasForeignKey("AcademicYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.BillingType", "BillingType")
+                        .WithMany("BillingTemplates")
+                        .HasForeignKey("BillingTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AcademicYear");
+
+                    b.Navigation("BillingType");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.ClassRoom", b =>
                 {
                     b.HasOne("BelajarNET.Models.Entities.AcademicYear", "AcademicYear")
@@ -2258,6 +2602,44 @@ namespace BelajarNET.Migrations
                     b.Navigation("Subject");
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.Invoice", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.AcademicYear", "AcademicYear")
+                        .WithMany()
+                        .HasForeignKey("AcademicYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.BillingType", "BillingType")
+                        .WithMany("Invoices")
+                        .HasForeignKey("BillingTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AcademicYear");
+
+                    b.Navigation("BillingType");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.LateFeeConfig", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.AcademicYear", "AcademicYear")
+                        .WithMany()
+                        .HasForeignKey("AcademicYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AcademicYear");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.LearningMaterial", b =>
                 {
                     b.HasOne("BelajarNET.Models.Entities.ClassRoom", "ClassRoom")
@@ -2310,6 +2692,17 @@ namespace BelajarNET.Migrations
                     b.Navigation("ParentUser");
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.Payment", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.Invoice", "Invoice")
+                        .WithMany("Payments")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Invoice");
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.PpdbDocument", b =>
@@ -2463,6 +2856,25 @@ namespace BelajarNET.Migrations
                         .IsRequired();
 
                     b.Navigation("Schedule");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.StudentBillingOverride", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.BillingTemplate", "BillingTemplate")
+                        .WithMany("StudentBillingOverrides")
+                        .HasForeignKey("BillingTemplateId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("BillingTemplate");
 
                     b.Navigation("Student");
                 });
@@ -2662,6 +3074,18 @@ namespace BelajarNET.Migrations
                     b.Navigation("Semesters");
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.BillingTemplate", b =>
+                {
+                    b.Navigation("StudentBillingOverrides");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.BillingType", b =>
+                {
+                    b.Navigation("BillingTemplates");
+
+                    b.Navigation("Invoices");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.ClassRoom", b =>
                 {
                     b.Navigation("Schedules");
@@ -2702,6 +3126,11 @@ namespace BelajarNET.Migrations
             modelBuilder.Entity("BelajarNET.Models.Entities.GradeComponent", b =>
                 {
                     b.Navigation("Grades");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.Invoice", b =>
+                {
+                    b.Navigation("Payments");
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.PpdbRegistration", b =>

@@ -131,6 +131,18 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Services.Interfaces.IGradingService, Services.Implementations.GradingService>();
         services.AddScoped<Services.Interfaces.IReportCardService, Services.Implementations.ReportCardService>();
 
+        // Business Services - Phase 8: Keuangan (Billing)
+        services.AddScoped<Services.Interfaces.IBillingTypeService, Services.Implementations.BillingTypeService>();
+        services.AddScoped<Services.Interfaces.IBillingTemplateService, Services.Implementations.BillingTemplateService>();
+        services.AddScoped<Services.Interfaces.IStudentBillingOverrideService, Services.Implementations.StudentBillingOverrideService>();
+        services.AddScoped<Services.Interfaces.IInvoiceService, Services.Implementations.InvoiceService>();
+        services.AddScoped<Services.Interfaces.IPaymentService, Services.Implementations.PaymentService>();
+        services.AddScoped<Services.Interfaces.ILateFeeConfigService, Services.Implementations.LateFeeConfigService>();
+        services.AddScoped<Services.Interfaces.IFinanceReportService, Services.Implementations.FinanceReportService>();
+
+        // Background Services - Phase 8
+        services.AddHostedService<BackgroundServices.BillingGeneratorService>();
+
         return services;
     }
 

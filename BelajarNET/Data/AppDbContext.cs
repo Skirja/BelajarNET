@@ -61,6 +61,14 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<Grade> Grades => Set<Grade>();
     public DbSet<SpiritualSocialGrade> SpiritualSocialGrades => Set<SpiritualSocialGrade>();
 
+    // Phase 8: Keuangan (Billing)
+    public DbSet<BillingType> BillingTypes => Set<BillingType>();
+    public DbSet<BillingTemplate> BillingTemplates => Set<BillingTemplate>();
+    public DbSet<StudentBillingOverride> StudentBillingOverrides => Set<StudentBillingOverride>();
+    public DbSet<Invoice> Invoices => Set<Invoice>();
+    public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<LateFeeConfig> LateFeeConfigs => Set<LateFeeConfig>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

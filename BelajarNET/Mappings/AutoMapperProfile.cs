@@ -1,6 +1,7 @@
 using AutoMapper;
 using BelajarNET.Models.DTOs.User;
 using BelajarNET.Models.DTOs.Academic;
+using BelajarNET.Models.DTOs.Finance;
 using BelajarNET.Models.Entities;
 
 namespace BelajarNET.Mappings;
@@ -27,5 +28,9 @@ public class AutoMapperProfile : Profile
 
         // Phase 7: Penilaian & Raport
         // Note: Manual mapping in services for grading DTOs (complex calculations, aggregations)
+
+        // Phase 8: Keuangan (Billing)
+        CreateMap<BillingType, BillingTypeResponse>();
+        // Note: Manual mapping in services for billing DTOs (complex relationships with students, academic years)
     }
 }
