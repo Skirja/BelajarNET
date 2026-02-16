@@ -55,6 +55,12 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<ForumThread> ForumThreads => Set<ForumThread>();
     public DbSet<ForumReply> ForumReplies => Set<ForumReply>();
 
+    // Phase 7: Penilaian & Raport
+    public DbSet<GradeComponent> GradeComponents => Set<GradeComponent>();
+    public DbSet<SubjectKkm> SubjectKkms => Set<SubjectKkm>();
+    public DbSet<Grade> Grades => Set<Grade>();
+    public DbSet<SpiritualSocialGrade> SpiritualSocialGrades => Set<SpiritualSocialGrade>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

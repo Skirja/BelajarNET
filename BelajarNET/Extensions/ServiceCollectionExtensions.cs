@@ -125,9 +125,11 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Services.Interfaces.IExamSessionService, Services.Implementations.ExamSessionService>();
         services.AddScoped<Services.Interfaces.IForumService, Services.Implementations.ForumService>();
 
-        // Background Services
-        services.AddHostedService<BackgroundServices.TokenCleanupService>();
-        services.AddHostedService<BackgroundServices.SeedDataService>();
+        // Business Services - Phase 7: Penilaian & Raport
+        services.AddScoped<Services.Interfaces.IGradeComponentService, Services.Implementations.GradeComponentService>();
+        services.AddScoped<Services.Interfaces.ISubjectKkmService, Services.Implementations.SubjectKkmService>();
+        services.AddScoped<Services.Interfaces.IGradingService, Services.Implementations.GradingService>();
+        services.AddScoped<Services.Interfaces.IReportCardService, Services.Implementations.ReportCardService>();
 
         return services;
     }

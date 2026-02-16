@@ -24,5 +24,8 @@ public class AutoMapperProfile : Profile
 
         // Phase 6: E-Learning & CBT
         // Note: Manual mapping in services for complex DTOs (shuffling, grading, etc.)
+
+        // Phase 7: Penilaian & Raport
+        // Note: Manual mapping in services for grading DTOs (complex calculations, aggregations)
     }
 }

@@ -721,6 +721,117 @@ namespace BelajarNET.Migrations
                     b.ToTable("ForumThreads", (string)null);
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.Grade", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("GradeComponentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<decimal>("Score")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<Guid>("SemesterId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GradeComponentId");
+
+                    b.HasIndex("SemesterId");
+
+                    b.HasIndex("SubjectId", "SemesterId")
+                        .HasDatabaseName("IX_Grades_Subject_Semester");
+
+                    b.HasIndex("StudentId", "GradeComponentId", "SemesterId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Grades_Student_Component_Semester");
+
+                    b.HasIndex("StudentId", "SubjectId", "SemesterId")
+                        .HasDatabaseName("IX_Grades_Student_Subject_Semester");
+
+                    b.ToTable("Grades", (string)null);
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.GradeComponent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<Guid>("SemesterId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("Weight")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SemesterId");
+
+                    b.HasIndex("SubjectId", "SemesterId")
+                        .HasDatabaseName("IX_GradeComponents_Subject_Semester");
+
+                    b.HasIndex("SubjectId", "SemesterId", "Name")
+                        .HasDatabaseName("IX_GradeComponents_Subject_Semester_Name");
+
+                    b.ToTable("GradeComponents", (string)null);
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.LearningMaterial", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1179,6 +1290,62 @@ namespace BelajarNET.Migrations
                     b.ToTable("Semesters");
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.SpiritualSocialGrade", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("Grade")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("SemesterId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SemesterId");
+
+                    b.HasIndex("StudentId", "SemesterId")
+                        .HasDatabaseName("IX_SpiritualSocialGrades_Student_Semester");
+
+                    b.HasIndex("StudentId", "Type", "SemesterId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_SpiritualSocialGrades_Student_Type_Semester");
+
+                    b.ToTable("SpiritualSocialGrades", (string)null);
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.Student", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1461,6 +1628,51 @@ namespace BelajarNET.Migrations
                     b.HasIndex("CurriculumId");
 
                     b.ToTable("Subjects");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.SubjectKkm", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AcademicYearId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<decimal>("KkmValue")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcademicYearId");
+
+                    b.HasIndex("SubjectId", "AcademicYearId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_SubjectKkms_Subject_AcademicYear");
+
+                    b.ToTable("SubjectKkms", (string)null);
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.Teacher", b =>
@@ -1992,6 +2204,60 @@ namespace BelajarNET.Migrations
                     b.Navigation("Subject");
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.Grade", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.GradeComponent", "GradeComponent")
+                        .WithMany("Grades")
+                        .HasForeignKey("GradeComponentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Semester", "Semester")
+                        .WithMany()
+                        .HasForeignKey("SemesterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("GradeComponent");
+
+                    b.Navigation("Semester");
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.GradeComponent", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.Semester", "Semester")
+                        .WithMany()
+                        .HasForeignKey("SemesterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Semester");
+
+                    b.Navigation("Subject");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.LearningMaterial", b =>
                 {
                     b.HasOne("BelajarNET.Models.Entities.ClassRoom", "ClassRoom")
@@ -2152,6 +2418,25 @@ namespace BelajarNET.Migrations
                     b.Navigation("AcademicYear");
                 });
 
+            modelBuilder.Entity("BelajarNET.Models.Entities.SpiritualSocialGrade", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.Semester", "Semester")
+                        .WithMany()
+                        .HasForeignKey("SemesterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Semester");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("BelajarNET.Models.Entities.Student", b =>
                 {
                     b.HasOne("BelajarNET.Models.Entities.ApplicationUser", "User")
@@ -2253,6 +2538,25 @@ namespace BelajarNET.Migrations
                         .IsRequired();
 
                     b.Navigation("Curriculum");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.SubjectKkm", b =>
+                {
+                    b.HasOne("BelajarNET.Models.Entities.AcademicYear", "AcademicYear")
+                        .WithMany()
+                        .HasForeignKey("AcademicYearId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BelajarNET.Models.Entities.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AcademicYear");
+
+                    b.Navigation("Subject");
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.Teacher", b =>
@@ -2393,6 +2697,11 @@ namespace BelajarNET.Migrations
             modelBuilder.Entity("BelajarNET.Models.Entities.ForumThread", b =>
                 {
                     b.Navigation("Replies");
+                });
+
+            modelBuilder.Entity("BelajarNET.Models.Entities.GradeComponent", b =>
+                {
+                    b.Navigation("Grades");
                 });
 
             modelBuilder.Entity("BelajarNET.Models.Entities.PpdbRegistration", b =>
