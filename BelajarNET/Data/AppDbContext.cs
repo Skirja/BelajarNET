@@ -45,6 +45,16 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<StudentAttendance> StudentAttendances => Set<StudentAttendance>();
     public DbSet<TeacherAttendance> TeacherAttendances => Set<TeacherAttendance>();
 
+    // Phase 6: E-Learning & CBT
+    public DbSet<LearningMaterial> LearningMaterials => Set<LearningMaterial>();
+    public DbSet<QuestionBankItem> QuestionBankItems => Set<QuestionBankItem>();
+    public DbSet<Exam> Exams => Set<Exam>();
+    public DbSet<ExamQuestion> ExamQuestions => Set<ExamQuestion>();
+    public DbSet<ExamSession> ExamSessions => Set<ExamSession>();
+    public DbSet<ExamAnswer> ExamAnswers => Set<ExamAnswer>();
+    public DbSet<ForumThread> ForumThreads => Set<ForumThread>();
+    public DbSet<ForumReply> ForumReplies => Set<ForumReply>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

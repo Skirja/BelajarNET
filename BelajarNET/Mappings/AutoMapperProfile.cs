@@ -21,5 +21,8 @@ public class AutoMapperProfile : Profile
 
         // Phase 5: KBM - Absensi
         // Note: Manual mapping in services for attendance DTOs (complex relationships)
+
+        // Phase 6: E-Learning & CBT
+        // Note: Manual mapping in services for complex DTOs (shuffling, grading, etc.)
     }
 }

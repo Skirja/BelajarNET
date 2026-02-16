@@ -118,6 +118,13 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Services.Interfaces.IStudentAttendanceService, Services.Implementations.StudentAttendanceService>();
         services.AddScoped<Services.Interfaces.ITeacherAttendanceService, Services.Implementations.TeacherAttendanceService>();
 
+        // Business Services - Phase 6: E-Learning & CBT
+        services.AddScoped<Services.Interfaces.ILearningMaterialService, Services.Implementations.LearningMaterialService>();
+        services.AddScoped<Services.Interfaces.IQuestionBankService, Services.Implementations.QuestionBankService>();
+        services.AddScoped<Services.Interfaces.IExamService, Services.Implementations.ExamService>();
+        services.AddScoped<Services.Interfaces.IExamSessionService, Services.Implementations.ExamSessionService>();
+        services.AddScoped<Services.Interfaces.IForumService, Services.Implementations.ForumService>();
+
         // Background Services
         services.AddHostedService<BackgroundServices.TokenCleanupService>();
         services.AddHostedService<BackgroundServices.SeedDataService>();
