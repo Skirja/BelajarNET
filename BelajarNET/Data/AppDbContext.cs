@@ -69,6 +69,13 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<LateFeeConfig> LateFeeConfigs => Set<LateFeeConfig>();
 
+    // Phase 9: CMS Profil Sekolah
+    public DbSet<NewsCategory> NewsCategories => Set<NewsCategory>();
+    public DbSet<News> News => Set<News>();
+    public DbSet<Slider> Sliders => Set<Slider>();
+    public DbSet<Agenda> Agendas => Set<Agenda>();
+    public DbSet<StaticPage> StaticPages => Set<StaticPage>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

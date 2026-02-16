@@ -143,6 +143,13 @@ public static class ServiceCollectionExtensions
         // Background Services - Phase 8
         services.AddHostedService<BackgroundServices.BillingGeneratorService>();
 
+        // Business Services - Phase 9: CMS Profil Sekolah
+        services.AddScoped<Services.Interfaces.INewsCategoryService, Services.Implementations.NewsCategoryService>();
+        services.AddScoped<Services.Interfaces.INewsService, Services.Implementations.NewsService>();
+        services.AddScoped<Services.Interfaces.ISliderService, Services.Implementations.SliderService>();
+        services.AddScoped<Services.Interfaces.IAgendaService, Services.Implementations.AgendaService>();
+        services.AddScoped<Services.Interfaces.IStaticPageService, Services.Implementations.StaticPageService>();
+
         return services;
     }
 

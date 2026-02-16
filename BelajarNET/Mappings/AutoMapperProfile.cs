@@ -2,6 +2,7 @@ using AutoMapper;
 using BelajarNET.Models.DTOs.User;
 using BelajarNET.Models.DTOs.Academic;
 using BelajarNET.Models.DTOs.Finance;
+using BelajarNET.Models.DTOs.Cms;
 using BelajarNET.Models.Entities;
 
 namespace BelajarNET.Mappings;
@@ -32,5 +33,14 @@ public class AutoMapperProfile : Profile
         // Phase 8: Keuangan (Billing)
         CreateMap<BillingType, BillingTypeResponse>();
         // Note: Manual mapping in services for billing DTOs (complex relationships with students, academic years)
+
+        // Phase 9: CMS Profil Sekolah
+        CreateMap<NewsCategory, NewsCategoryResponse>();
+        CreateMap<News, NewsResponse>()
+            .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name))
+            .ForMember(dest => dest.AuthorName, opt => opt.MapFrom(src => src.Author.FullName));
+        CreateMap<Slider, SliderResponse>();
+        CreateMap<Agenda, AgendaResponse>();
+        CreateMap<StaticPage, StaticPageResponse>();
     }
 }
