@@ -150,6 +150,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<Services.Interfaces.IAgendaService, Services.Implementations.AgendaService>();
         services.AddScoped<Services.Interfaces.IStaticPageService, Services.Implementations.StaticPageService>();
 
+        // Business Services - Phase 10: Export & Polish
+        services.AddScoped<Services.Interfaces.IExportService, Services.Implementations.ExportService>();
+
         return services;
     }
 
