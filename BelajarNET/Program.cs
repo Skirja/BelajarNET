@@ -1,6 +1,7 @@
 using Serilog;
 using FluentValidation.AspNetCore;
 using BelajarNET.Extensions;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,8 @@ try
     if (app.Environment.IsDevelopment())
     {
         app.MapOpenApi();
+        app.MapScalarApiReference();
+        app.MapGet("/swagger", () => Results.Redirect("/scalar/v1")).ExcludeFromDescription();
     }
 
     app.UseCustomMiddleware();

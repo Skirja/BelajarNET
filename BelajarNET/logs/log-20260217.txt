@@ -1,0 +1,62 @@
+2026-02-17 15:24:41.461 +07:00 [INF] Starting BelajarNET application
+2026-02-17 15:24:41.828 +07:00 [INF] BelajarNET application started successfully
+2026-02-17 15:24:41.862 +07:00 [INF] BillingGeneratorService is starting
+2026-02-17 15:24:41.929 +07:00 [INF] Now listening on: http://localhost:5036
+2026-02-17 15:24:41.930 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-02-17 15:24:41.930 +07:00 [INF] Hosting environment: Development
+2026-02-17 15:24:41.930 +07:00 [INF] Content root path: /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET
+2026-02-17 15:24:42.760 +07:00 [INF] HTTP GET / started
+2026-02-17 15:24:42.880 +07:00 [WRN] Failed to determine the https port for redirect.
+2026-02-17 15:24:42.899 +07:00 [INF] HTTP GET / responded 404 in 20.6728 ms
+2026-02-17 15:24:42.902 +07:00 [INF] HTTP GET / responded 404 in 143.1281ms
+2026-02-17 15:24:49.747 +07:00 [INF] HTTP GET /swagger started
+2026-02-17 15:24:49.758 +07:00 [INF] HTTP GET /swagger responded 404 in 1.0529 ms
+2026-02-17 15:24:49.758 +07:00 [INF] HTTP GET /swagger responded 404 in 11.0074ms
+2026-02-17 15:25:58.267 +07:00 [INF] Application is shutting down...
+2026-02-17 15:25:58.284 +07:00 [ERR] Error occurred in BillingGeneratorService
+System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at BelajarNET.BackgroundServices.BillingGeneratorService.ExecuteAsync(CancellationToken stoppingToken) in /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET/BackgroundServices/BillingGeneratorService.cs:line 44
+2026-02-17 15:27:20.700 +07:00 [INF] Starting BelajarNET application
+2026-02-17 15:27:21.053 +07:00 [INF] BelajarNET application started successfully
+2026-02-17 15:27:21.082 +07:00 [INF] BillingGeneratorService is starting
+2026-02-17 15:27:21.147 +07:00 [INF] Now listening on: http://localhost:5036
+2026-02-17 15:27:21.148 +07:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-02-17 15:27:21.148 +07:00 [INF] Hosting environment: Development
+2026-02-17 15:27:21.148 +07:00 [INF] Content root path: /home/skirja/Documents/Test-Code/BelajarNET/BelajarNET
+2026-02-17 15:27:29.472 +07:00 [INF] HTTP GET /scalar/v1 started
+2026-02-17 15:27:29.568 +07:00 [WRN] Failed to determine the https port for redirect.
+2026-02-17 15:27:29.705 +07:00 [INF] HTTP GET /scalar/v1 responded 200 in 138.0059 ms
+2026-02-17 15:27:29.708 +07:00 [INF] HTTP GET /scalar/v1 responded 200 in 237.701ms
+2026-02-17 15:27:29.717 +07:00 [INF] HTTP GET /scalar/scalar.js started
+2026-02-17 15:27:29.717 +07:00 [INF] HTTP GET /scalar/scalar.aspnetcore.js started
+2026-02-17 15:27:29.731 +07:00 [INF] HTTP GET /scalar/scalar.aspnetcore.js responded 200 in 6.4636 ms
+2026-02-17 15:27:29.731 +07:00 [INF] HTTP GET /scalar/scalar.aspnetcore.js responded 200 in 14.2845ms
+2026-02-17 15:27:29.738 +07:00 [INF] HTTP GET /scalar/scalar.js responded 200 in 13.7290 ms
+2026-02-17 15:27:29.739 +07:00 [INF] HTTP GET /scalar/scalar.js responded 200 in 21.5993ms
+2026-02-17 15:27:30.012 +07:00 [INF] HTTP GET /openapi/v1.json started
+2026-02-17 15:27:30.649 +07:00 [INF] HTTP GET /scalar/favicon.svg started
+2026-02-17 15:27:30.650 +07:00 [INF] HTTP GET /scalar/favicon.svg responded 200 in 0.4999 ms
+2026-02-17 15:27:30.650 +07:00 [INF] HTTP GET /scalar/favicon.svg responded 200 in 1.4175ms
+2026-02-17 15:27:30.790 +07:00 [INF] HTTP GET /openapi/v1.json responded 200 in 774.4538 ms
+2026-02-17 15:27:30.790 +07:00 [INF] HTTP GET /openapi/v1.json responded 200 in 778.577ms
+2026-02-17 15:27:42.178 +07:00 [INF] HTTP GET /swagger started
+2026-02-17 15:27:42.179 +07:00 [INF] HTTP GET /swagger responded 302 in 0.7743 ms
+2026-02-17 15:27:42.180 +07:00 [INF] HTTP GET /swagger responded 302 in 2.1625ms
+2026-02-17 15:27:42.182 +07:00 [INF] HTTP GET /scalar/v1 started
+2026-02-17 15:27:42.185 +07:00 [INF] HTTP GET /scalar/v1 responded 200 in 2.3733 ms
+2026-02-17 15:27:42.185 +07:00 [INF] HTTP GET /scalar/v1 responded 200 in 3.2656ms
+2026-02-17 15:27:42.198 +07:00 [INF] HTTP GET /scalar/scalar.aspnetcore.js started
+2026-02-17 15:27:42.198 +07:00 [INF] HTTP GET /scalar/scalar.js started
+2026-02-17 15:27:42.199 +07:00 [INF] HTTP GET /scalar/scalar.aspnetcore.js responded 304 in 0.5125 ms
+2026-02-17 15:27:42.199 +07:00 [INF] HTTP GET /scalar/scalar.js responded 304 in 0.5062 ms
+2026-02-17 15:27:42.199 +07:00 [INF] HTTP GET /scalar/scalar.aspnetcore.js responded 304 in 1.3333ms
+2026-02-17 15:27:42.199 +07:00 [INF] HTTP GET /scalar/scalar.js responded 304 in 1.4498ms
+2026-02-17 15:27:42.471 +07:00 [INF] HTTP GET /openapi/v1.json started
+2026-02-17 15:27:42.772 +07:00 [INF] HTTP GET /openapi/v1.json responded 200 in 301.2621 ms
+2026-02-17 15:27:42.773 +07:00 [INF] HTTP GET /openapi/v1.json responded 200 in 301.9678ms
+2026-02-17 15:29:24.722 +07:00 [INF] HTTP GET /api/v1/Health started
+2026-02-17 15:29:24.797 +07:00 [INF] HTTP GET /api/v1/Health responded 200 in 74.0313 ms
+2026-02-17 15:29:24.797 +07:00 [INF] HTTP GET /api/v1/Health responded 200 in 74.6318ms
+2026-02-17 15:30:23.201 +07:00 [INF] HTTP GET /api/v1/Users started
+2026-02-17 15:30:23.208 +07:00 [INF] HTTP GET /api/v1/Users responded 401 in 6.1411 ms
+2026-02-17 15:30:23.208 +07:00 [INF] HTTP GET /api/v1/Users responded 401 in 6.718ms
