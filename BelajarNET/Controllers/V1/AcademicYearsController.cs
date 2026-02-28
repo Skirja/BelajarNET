@@ -51,6 +51,7 @@ public class AcademicYearsController : ControllerBase
     }
 
     [HttpGet("active")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<AcademicYearResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<ApiResponse<AcademicYearResponse>>> GetActive(CancellationToken ct)
     {

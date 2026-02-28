@@ -15,4 +15,6 @@ public interface IExamSessionService
     Task<ExamSessionResponse> SubmitExamAsync(Guid sessionId, Guid studentId, CancellationToken ct);
 
     Task GradeEssayAsync(Guid sessionId, GradeEssayRequest request, Guid teacherId, CancellationToken ct);
+
+    Task<ExamSubmissionsResponse> GetSubmissionsByExamIdAsync(Guid examId, Guid teacherId, bool isAdmin, CancellationToken ct);
 }

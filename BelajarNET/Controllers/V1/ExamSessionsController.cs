@@ -107,6 +107,26 @@ public class ExamSessionsController : ControllerBase
         return NoContent();
     }
 
+    [HttpGet("by-exam/{examId:guid}")]
+    [Authorize(Roles = "Admin,Guru")]
+    [ProducesResponseType(typeof(ApiResponse<ExamSubmissionsResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetSubmissionsByExamId(Guid examId, CancellationToken ct)
+    {
+        var userId = User.GetUserId();
+        var isAdmin = User.IsInRole("Admin");
+
+        Guid teacherId = Guid.Empty;
+        if (!isAdmin)
+        {
+            var teacher = await GetTeacherByUserIdAsync(userId, ct);
+            teacherId = teacher.Id;
+        }
+
+        var result = await _service.GetSubmissionsByExamIdAsync(examId, teacherId, isAdmin, ct);
+        return Ok(new ApiResponse<ExamSubmissionsResponse>(true, "Berhasil mengambil data submissions", result));
+    }
+
     private async Task<dynamic> GetStudentByUserIdAsync(Guid userId, CancellationToken ct)
     {
         using var scope = HttpContext.RequestServices.CreateScope();

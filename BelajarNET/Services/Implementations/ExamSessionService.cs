@@ -428,4 +428,85 @@ public class ExamSessionService : IExamSessionService
         _logger.LogInformation("Essay answer {AnswerId} graded by teacher {TeacherId} with score {Score}",
             request.ExamAnswerId, teacherId, request.Score);
     }
+
+    public async Task<ExamSubmissionsResponse> GetSubmissionsByExamIdAsync(Guid examId, Guid teacherId, bool isAdmin, CancellationToken ct)
+    {
+        var exam = await _context.Exams
+            .Include(x => x.ExamQuestions)
+                .ThenInclude(x => x.QuestionBankItem)
+            .FirstOrDefaultAsync(x => x.Id == examId, ct);
+
+        if (exam == null)
+            throw new NotFoundException("Ujian tidak ditemukan");
+
+        if (!isAdmin && exam.TeacherId != teacherId)
+            throw new ForbiddenException("Anda tidak memiliki akses ke ujian ini");
+
+        var essayQuestions = exam.ExamQuestions
+            .Where(x => x.QuestionBankItem.QuestionType == QuestionType.Essay)
+            .Select(x => new EssayQuestionDto
+            {
+                Id = x.Id,
+                Text = x.QuestionBankItem.QuestionText,
+                Points = x.QuestionBankItem.Points
+            })
+            .ToList();
+
+        var classRoomStudents = await _context.StudentClassRooms
+            .Include(x => x.Student)
+            .Where(x => x.ClassRoomId == exam.ClassRoomId)
+            .Select(x => x.StudentId)
+            .ToListAsync(ct);
+
+        var sessions = await _context.ExamSessions
+            .Include(x => x.Student)
+            .Include(x => x.ExamAnswers)
+                .ThenInclude(x => x.ExamQuestion)
+                    .ThenInclude(x => x.QuestionBankItem)
+            .Where(x => x.ExamId == examId)
+            .ToListAsync(ct);
+
+        var essayQuestionIds = essayQuestions.Select(x => x.Id).ToHashSet();
+
+        var submissions = sessions.Select(session =>
+        {
+            var essayAnswers = session.ExamAnswers
+                .Where(a => essayQuestionIds.Contains(a.ExamQuestionId))
+                .Select(a => new EssayAnswerDto
+                {
+                    AnswerId = a.Id,
+                    QuestionId = a.ExamQuestionId,
+                    QuestionText = a.ExamQuestion.QuestionBankItem.QuestionText,
+                    MaxPoints = a.ExamQuestion.QuestionBankItem.Points,
+                    EssayAnswer = a.EssayAnswer,
+                    Score = a.Score,
+                    IsGraded = a.Score.HasValue
+                })
+                .ToList();
+
+            return new ExamSubmissionDto
+            {
+                SessionId = session.Id,
+                StudentId = session.StudentId,
+                StudentName = session.Student.FullName,
+                StudentNis = session.Student.Nis,
+                SubmittedAt = session.SubmittedAt,
+                TotalScore = session.TotalScore,
+                EssayAnswers = essayAnswers
+            };
+        }).ToList();
+
+        var gradedCount = sessions.Count(s => s.ExamAnswers.Any(a => essayQuestionIds.Contains(a.ExamQuestionId) && a.Score.HasValue));
+
+        return new ExamSubmissionsResponse
+        {
+            ExamId = exam.Id,
+            ExamTitle = exam.Title,
+            EssayQuestions = essayQuestions,
+            Submissions = submissions,
+            TotalStudents = classRoomStudents.Count,
+            SubmittedCount = sessions.Count(s => s.SubmittedAt.HasValue),
+            GradedCount = gradedCount
+        };
+    }
 }
